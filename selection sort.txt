@@ -1,0 +1,40 @@
+#include <stdio.h>
+#include <conio.h>
+
+void main() {
+    int a[100], n, i, j, temp, min;
+    clrscr();
+
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+
+    printf("\nEnter %d elements: ", n);
+    for(i = 0; i < n; i++) {
+        scanf("%d", &a[i]);
+    }
+
+    printf("\nHere your array before swapping:\n");
+    for(i = 0; i < n; i++) {
+        printf("%5d", a[i]);
+    }
+
+    // Selection sort
+    for(i = 0; i < n - 1; i++) {
+        min = i;
+        for(j = i + 1; j < n; j++) {
+            if(a[j] < a[min]) {
+                min = j;
+            }
+        }
+        temp = a[i];
+        a[i] = a[min];
+        a[min] = temp;
+    }
+
+    printf("\n\nHere your array after sorting:\n");
+    for(i = 0; i < n; i++) {
+        printf("%5d", a[i]);
+    }
+
+    getch();
+}
